@@ -34,6 +34,7 @@ public void draw()
      float d = dist((float)bob.getCenterX(), (float)bob.getCenterY(), (float)rocks.get(i).getCenterX(), (float)rocks.get(i).getCenterY());
      if (d<10){
       rocks.remove(i);
+      i-=1;
      }
    }
 }
