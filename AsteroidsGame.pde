@@ -3,6 +3,7 @@ Spaceship bob = new Spaceship();
 
 ArrayList <Asteroid> rocks;
 
+ArrayList<Bullet> ammo = new ArrayList<Bullet>();
 
 Star [] nightSky = new Star[200];
 
@@ -17,6 +18,8 @@ public void setup()
   for (int i = 0; i<10; i++){
     rocks.add(new Asteroid());
   }
+
+  
 }
 public void draw() 
 {
@@ -32,11 +35,30 @@ public void draw()
      rocks.get(i).show();
      rocks.get(i).move();
      float d = dist((float)bob.getCenterX(), (float)bob.getCenterY(), (float)rocks.get(i).getCenterX(), (float)rocks.get(i).getCenterY());
-     if (d<10){
+     if (d<15){
       rocks.remove(i);
       i-=1;
      }
    }
+   for (int i = 0; i<rocks.size(); i++){
+     for (int j = 0; j<ammo.size();j++){
+       float r = dist((float)ammo.get(j).getCenterX(), (float)ammo.get(j).getCenterY(), (float)rocks.get(i).getCenterX(), (float)rocks.get(i).getCenterY());
+       if (r<15){
+         rocks.remove(i);
+         i-=1;
+         ammo.remove(j);
+         j-=1;
+         break;
+       }
+     }
+
+   }
+   for (int i = 0; i<ammo.size(); i++){
+     ammo.get(i).move();
+     ammo.get(i).show();
+     ammo.get(i).accelerate(6);
+   }
+      
 }
 public void keyPressed() {
   if (key == 'h' || key=='H'){ //hyperspace
@@ -49,10 +71,14 @@ public void keyPressed() {
    if (key == 'd'|| key=='D'){
      bob.turn(10);
      }
-   else if (key=='a'|| key=='A'){
+   if (key=='a'|| key=='A'){
      bob.turn(-10);
      }
-   else if (key == 'w'|| key=='W'){
+   if (key == 'w'|| key=='W'){
      bob.accelerate(1);
      }
+   if (key =='r' || key == 'R'){
+     ammo.add(new Bullet(bob));
+   }
+     
  }
